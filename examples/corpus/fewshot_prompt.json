@@ -1,0 +1,20 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Arjun buys 49 bus passes at the Saturday market and gives 10 of them to Kabir. Then Arjun splits the rest equally into 2 boxes and keeps the leftovers. How many bus passes are left over after filling the boxes?"
+    },
+    {
+      "role": "assistant",
+      "content": "Arjun has 49 - 10 = 39 bus passes after giving some to Kabir. 39 divided by 2 leaves a remainder of 1, so the answer is 1."
+    },
+    {
+      "role": "user",
+      "content": "Ravi buys 47 bus passes at the Saturday market and gives 9 of them to Zoya. Then Ravi splits the rest equally into 3 boxes and keeps the leftovers. How many bus passes are left over after filling the boxes?"
+    },
+    {
+      "role": "assistant",
+      "content": "Ravi has 47 - 9 = 38 bus passes after giving some to Zoya. 38 divided by 3 leaves a remainder of 2, so the answer is 2."
+    }
+  ]
+}
