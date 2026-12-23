@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Example eval set must fail a 5% contamination budget
+        run: |
+          cd examples
+          python make_examples.py
+          set +e
+          contamcheck eval.jsonl corpus --scores scores.csv --md report.ci.md --max-contaminated 0.05
+          test $? -eq 1 || exit 1
+          cat report.ci.md >> "$GITHUB_STEP_SUMMARY"
