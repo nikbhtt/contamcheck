@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contamcheck"
+version = "0.1.0"
+description = "Check an eval set for contamination in training data, few-shot prompts and RAG corpora with n-gram overlap, and measure the clean vs contaminated score gap"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nikhil Bhatt"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+contamcheck = "contamcheck.cli:main"
+
+[tool.setuptools]
+packages = ["contamcheck"]
